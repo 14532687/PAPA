@@ -6,7 +6,7 @@
     <title>English - Telegram Mini App</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200;500&display=swap');
-        
+
         * {
             margin: 0;
             padding: 0;
@@ -86,16 +86,16 @@
 </head>
 <body>
     <div id="main">
-        <h1>Онлайн магазин</h1>
-        <img src="https://avatars.mds.yandex.net/i?id=08fc05d5f56324962583ae276aa761aa_l-7213677-images-thumbs&n=13" alt="Товар">
+        <h1>English</h1>
+        <img src="https://avatars.mds.yandex.net/i?id=08fc05d5f56324962583ae276aa761aa_l-7213677-images-thumbs&n=13" alt="Level">
         <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Accusantium ipsum magni, molestias.</p>
-        <button id="buy">Купить</button>
-        
+        <button id="buy">Buy</button>
+
         <form id="form">
             <input type="text" placeholder="Имя" id="user_name">
             <input type="text" placeholder="Email" id="user_email">
             <input type="text" placeholder="Телефон" id="user_phone">
-            <button type="submit" id="order">Оформить</button>
+            <button type="submit" id="order">Приступить к изучению</button>
         </form>
     </div>
 
@@ -114,13 +114,13 @@
 
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            
+
             const data = {
                 name: document.getElementById('user_name').value,
                 email: document.getElementById('user_email').value,
                 phone: document.getElementById('user_phone').value
             };
-            
+
             tg.sendData(JSON.stringify(data));
             tg.close();
         });
