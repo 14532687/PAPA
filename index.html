@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Онлайн магазин</title>
+    <title>English - Telegram Mini App</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
-
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@200;500&display=swap');
+        
         * {
             margin: 0;
             padding: 0;
@@ -14,9 +14,10 @@
         }
 
         body {
-            font-family: 'Roboto', sans-serif;
-            background: var(--tg-theme-bg-color, #ffffff);
-            color: var(--tg-theme-text-color, #000000);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 200;
+            background: var(--tg-theme-bg-color, #f5f5f7);
+            color: var(--tg-theme-text-color, #222222);
             padding: 20px;
         }
 
@@ -25,26 +26,31 @@
         }
 
         h1 {
+            font-weight: 500;
             margin-bottom: 20px;
-            font-size: 24px;
+            font-size: 26px;
         }
 
         img {
-            width: 150px;
+            width: 200px;
             margin: 20px auto;
+            border-radius: 10px;
         }
 
         p {
-            margin-bottom: 30px;
+            margin: 20px 0 30px 0;
             color: var(--tg-theme-hint-color, #666666);
+            line-height: 1.5;
         }
 
         button {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
             background: var(--tg-theme-button-color, #40a7e3);
             color: var(--tg-theme-button-text-color, #ffffff);
             border: none;
-            border-radius: 8px;
-            padding: 12px 30px;
+            border-radius: 30px;
+            padding: 12px 40px;
             font-size: 16px;
             cursor: pointer;
             margin-bottom: 20px;
@@ -53,31 +59,38 @@
         input {
             display: block;
             width: 100%;
-            padding: 10px;
+            padding: 12px;
             margin-bottom: 10px;
             border: 1px solid var(--tg-theme-hint-color, #dddddd);
-            border-radius: 5px;
+            border-radius: 20px;
             background: var(--tg-theme-bg-color, #ffffff);
             color: var(--tg-theme-text-color, #000000);
+            font-family: 'Montserrat', sans-serif;
         }
 
         input:focus {
-            border-color: #db5d5d;
+            border-color: #40a7e3;
             outline: none;
         }
 
         #form {
+            display: none;
             margin-top: 20px;
+        }
+
+        #order {
+            width: 100%;
+            margin-top: 10px;
         }
     </style>
 </head>
 <body>
     <div id="main">
         <h1>Онлайн магазин</h1>
-        <img src="https://cdn-icons-png.flaticon.com/512/3595/3595455.png" alt="Магазин">
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusantium ipsum magni, molestias.</p>
+        <img src="https://avatars.mds.yandex.net/i?id=08fc05d5f56324962583ae276aa761aa_l-7213677-images-thumbs&n=13" alt="Товар">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Accusantium ipsum magni, molestias.</p>
         <button id="buy">Купить</button>
-
+        
         <form id="form">
             <input type="text" placeholder="Имя" id="user_name">
             <input type="text" placeholder="Email" id="user_email">
@@ -91,23 +104,25 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
-        const form = document.getElementById('form');
         const buyButton = document.getElementById('buy');
+        const form = document.getElementById('form');
 
         buyButton.addEventListener('click', () => {
-            document.getElementById('form').style.display = 'block';
+            form.style.display = 'block';
+            buyButton.style.display = 'none';
         });
 
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-
+            
             const data = {
                 name: document.getElementById('user_name').value,
                 email: document.getElementById('user_email').value,
                 phone: document.getElementById('user_phone').value
             };
-
+            
             tg.sendData(JSON.stringify(data));
+            tg.close();
         });
     </script>
 </body>
